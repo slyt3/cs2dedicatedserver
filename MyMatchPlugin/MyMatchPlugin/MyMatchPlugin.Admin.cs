@@ -43,6 +43,11 @@ public partial class MyMatchPlugin
 	[CommandHelper(/*Could not decode attribute arguments.*/)]
 	public void OnAddAdminCommand(CCSPlayerController? player, CommandInfo command)
 	{
+		if (player != null && !IsAdmin(((CBasePlayerController)player).SteamID))
+		{
+			Reply(player, "You don't have permission to do that.");
+			return;
+		}
 		ulong num = default(ulong);
 		if (!ulong.TryParse(command.GetArg(1), out num))
 		{
@@ -58,6 +63,11 @@ public partial class MyMatchPlugin
 	[CommandHelper(/*Could not decode attribute arguments.*/)]
 	public void OnRemoveAdminCommand(CCSPlayerController? player, CommandInfo command)
 	{
+		if (player != null && !IsAdmin(((CBasePlayerController)player).SteamID))
+		{
+			Reply(player, "You don't have permission to do that.");
+			return;
+		}
 		ulong num = default(ulong);
 		if (!ulong.TryParse(command.GetArg(1), out num))
 		{
@@ -230,6 +240,8 @@ public partial class MyMatchPlugin
 				return;
 			}
 			Server.ExecuteCommand("mp_warmup_pausetimer 0");
+			Server.ExecuteCommand("mp_freezetime 15");
+			Server.ExecuteCommand("mp_buytime 20");
 			Server.ExecuteCommand("mp_warmup_end");
 			Server.PrintToChatAll(((CBasePlayerController)player).PlayerName + " started the game!");
 		}

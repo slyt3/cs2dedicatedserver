@@ -210,6 +210,8 @@ public partial class MyMatchPlugin
 		{
 			_awaitingSideDecision = false;
 			_knifeRoundWinner = null;
+			Server.ExecuteCommand("mp_freezetime 15");
+			Server.ExecuteCommand("mp_buytime 20");
 			CloseMenusForAllPlayers();
 			Server.ExecuteCommand("mp_ct_default_secondary weapon_hkp2000");
 			Server.ExecuteCommand("mp_t_default_secondary weapon_glock");
@@ -238,6 +240,7 @@ public partial class MyMatchPlugin
 
 	private void ForceWarmup()
 	{
+		Server.ExecuteCommand("mp_friendlyfire 0");
 		Server.ExecuteCommand("mp_warmup_start");
 		Server.ExecuteCommand("mp_warmup_pausetimer 1");
 	}

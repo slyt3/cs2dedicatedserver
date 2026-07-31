@@ -27,6 +27,7 @@ public partial class MyMatchPlugin
 	[GameEventHandler(/*Could not decode attribute arguments.*/)]
 	public HookResult OnRoundStart(EventRoundStart @event, GameEventInfo info)
 	{
+		Server.ExecuteCommand("mp_friendlyfire 0");
 		if (!_matchStarted)
 		{
 			TopUpWarmupMoney();
